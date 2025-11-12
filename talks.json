@@ -1,0 +1,44 @@
+[
+  {
+    "title": "The Future of Reactive APIs with RSocket",
+    "speakers": ["Oleh Dokuka"],
+    "categories": ["Spring", "RSocket", "API"],
+    "duration": "1 hour",
+    "description": "A deep dive into the RSocket protocol and how it's changing the landscape of reactive APIs in Spring."
+  },
+  {
+    "title": "Modern Data Pipelines with Apache Kafka",
+    "speakers": ["Viktor Gamov"],
+    "categories": ["Kafka", "Data", "Streaming"],
+    "duration": "1 hour",
+    "description": "Learn how to build robust and scalable data pipelines using Apache Kafka and its ecosystem."
+  },
+  {
+    "title": "Unlocking High-Performance with GraalVM",
+    "speakers": ["Alina Yurenko"],
+    "categories": ["GraalVM", "Performance", "Java"],
+    "duration": "1 hour",
+    "description": "Explore the features of GraalVM that allow you to build high-performance, native-image applications."
+  },
+  {
+    "title": "Frontend Magic: Building UIs with Svelte",
+    "speakers": ["Daniel Roe", "Rich Harris"],
+    "categories": ["Svelte", "Frontend", "JavaScript"],
+    "duration": "1 hour",
+    "description": "Discover the simplicity and power of Svelte for building fast, component-based user interfaces."
+  },
+  {
+    "title": "Securing Your Cloud Native Applications",
+    "speakers": ["John Doe"],
+    "categories": ["Security", "Cloud", "Kubernetes"],
+    "duration": "1 hour",
+    "description": "An overview of best practices for securing applications deployed in a cloud-native environment."
+  },
+  {
+    "title": "AI-Powered Development with GitHub Copilot",
+    "speakers": ["Jane Smith"],
+    "categories": ["AI", "Development", "Copilot"],
+    "duration": "1 hour",
+    "description": "See how GitHub Copilot can accelerate your development workflow and help you write better code."
+  }
+]

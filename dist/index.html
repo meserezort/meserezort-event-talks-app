@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Conference 2025</title>
+    <style>
+        :root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --font-color: #333;
+    --card-bg: #ffffff;
+    --border-color: #dee2e6;
+    --shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--font-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+}
+
+.search-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#search-bar {
+    width: 50%;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 25px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+#search-bar:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.schedule {
+    list-style: none;
+    padding: 0;
+    position: relative;
+}
+
+.schedule::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 40px;
+    height: 100%;
+    width: 4px;
+    background: var(--border-color);
+}
+
+.schedule-item {
+    margin-bottom: 20px;
+    position: relative;
+    padding-left: 80px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.schedule-item .time {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    width: 70px;
+    text-align: right;
+    padding-right: 15px;
+}
+
+.schedule-item::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 10px;
+    height: 20px;
+    width: 20px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    border: 4px solid var(--background-color);
+}
+
+.schedule-item.talk::after {
+    background: var(--primary-color);
+}
+
+.schedule-item.break::after {
+    background: #28a745; /* Green for breaks */
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.card .speakers {
+    font-style: italic;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.card .categories {
+    margin-top: 15px;
+}
+
+.card .category {
+    display: inline-block;
+    background: #e9ecef;
+    color: #495057;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin-right: 5px;
+}
+
+#no-results {
+    text-align: center;
+    padding: 20px;
+    display: none; /* Hidden by default */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .schedule::before {
+        left: 20px;
+    }
+    .schedule-item {
+        padding-left: 50px;
+    }
+    .schedule-item .time {
+        display: none; /* Hide time on mobile to save space, it's in the card */
+    }
+    .schedule-item::after {
+        left: 10px;
+    }
+    #search-bar {
+        width: 80%;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tech Conference 2025</h1>
+            <p>A One-Day Virtual Event</p>
+        </header>
+        <div class="search-container">
+            <input type="text" id="search-bar" placeholder="Filter by category (e.g., Spring, AI)...">
+        </div>
+        <main>
+            <ul id="schedule-list" class="schedule">
+            <li class="schedule-item talk" data-categories="spring,rsocket,api">
+                <span class="time">10:00 AM</span>
+                <div class="card">
+                    <h3>The Future of Reactive APIs with RSocket</h3>
+                    <p class="speakers">by Oleh Dokuka</p>
+                    <p>A deep dive into the RSocket protocol and how it's changing the landscape of reactive APIs in Spring.</p>
+                    <div class="categories"><span class="category">Spring</span> <span class="category">RSocket</span> <span class="category">API</span></div>
+                </div>
+            </li>
+        
+                <li class="schedule-item break">
+                     <span class="time">11:00 AM</span>
+                     <div class="card">
+                        <h3>Transition Break</h3>
+                        <p>10 minutes to stretch and get to the next talk.</p>
+                    </div>
+                </li>
+            
+            <li class="schedule-item talk" data-categories="kafka,data,streaming">
+                <span class="time">11:10 AM</span>
+                <div class="card">
+                    <h3>Modern Data Pipelines with Apache Kafka</h3>
+                    <p class="speakers">by Viktor Gamov</p>
+                    <p>Learn how to build robust and scalable data pipelines using Apache Kafka and its ecosystem.</p>
+                    <div class="categories"><span class="category">Kafka</span> <span class="category">Data</span> <span class="category">Streaming</span></div>
+                </div>
+            </li>
+        
+                <li class="schedule-item break">
+                     <span class="time">12:10 PM</span>
+                     <div class="card">
+                        <h3>Transition Break</h3>
+                        <p>10 minutes to stretch and get to the next talk.</p>
+                    </div>
+                </li>
+            
+            <li class="schedule-item talk" data-categories="graalvm,performance,java">
+                <span class="time">12:20 PM</span>
+                <div class="card">
+                    <h3>Unlocking High-Performance with GraalVM</h3>
+                    <p class="speakers">by Alina Yurenko</p>
+                    <p>Explore the features of GraalVM that allow you to build high-performance, native-image applications.</p>
+                    <div class="categories"><span class="category">GraalVM</span> <span class="category">Performance</span> <span class="category">Java</span></div>
+                </div>
+            </li>
+        
+                <li class="schedule-item break">
+                    <span class="time">01:20 PM</span>
+                    <div class="card">
+                        <h3>Lunch Break</h3>
+                        <p>Enjoy a one-hour lunch break.</p>
+                    </div>
+                </li>
+            
+            <li class="schedule-item talk" data-categories="svelte,frontend,javascript">
+                <span class="time">02:20 PM</span>
+                <div class="card">
+                    <h3>Frontend Magic: Building UIs with Svelte</h3>
+                    <p class="speakers">by Daniel Roe, Rich Harris</p>
+                    <p>Discover the simplicity and power of Svelte for building fast, component-based user interfaces.</p>
+                    <div class="categories"><span class="category">Svelte</span> <span class="category">Frontend</span> <span class="category">JavaScript</span></div>
+                </div>
+            </li>
+        
+                <li class="schedule-item break">
+                     <span class="time">03:20 PM</span>
+                     <div class="card">
+                        <h3>Transition Break</h3>
+                        <p>10 minutes to stretch and get to the next talk.</p>
+                    </div>
+                </li>
+            
+            <li class="schedule-item talk" data-categories="security,cloud,kubernetes">
+                <span class="time">03:30 PM</span>
+                <div class="card">
+                    <h3>Securing Your Cloud Native Applications</h3>
+                    <p class="speakers">by John Doe</p>
+                    <p>An overview of best practices for securing applications deployed in a cloud-native environment.</p>
+                    <div class="categories"><span class="category">Security</span> <span class="category">Cloud</span> <span class="category">Kubernetes</span></div>
+                </div>
+            </li>
+        
+                <li class="schedule-item break">
+                     <span class="time">04:30 PM</span>
+                     <div class="card">
+                        <h3>Transition Break</h3>
+                        <p>10 minutes to stretch and get to the next talk.</p>
+                    </div>
+                </li>
+            
+            <li class="schedule-item talk" data-categories="ai,development,copilot">
+                <span class="time">04:40 PM</span>
+                <div class="card">
+                    <h3>AI-Powered Development with GitHub Copilot</h3>
+                    <p class="speakers">by Jane Smith</p>
+                    <p>See how GitHub Copilot can accelerate your development workflow and help you write better code.</p>
+                    <div class="categories"><span class="category">AI</span> <span class="category">Development</span> <span class="category">Copilot</span></div>
+                </div>
+            </li>
+        </ul>
+            <div id="no-results">
+                <h3>No talks found</h3>
+                <p>Try a different category or clear the search.</p>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const searchBar = document.getElementById('search-bar');
+    const scheduleList = document.getElementById('schedule-list');
+    const talkItems = scheduleList.getElementsByClassName('talk');
+    const noResults = document.getElementById('no-results');
+
+    searchBar.addEventListener('keyup', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        let visibleTalks = 0;
+
+        Array.from(talkItems).forEach(talk => {
+            const categoriesText = talk.dataset.categories.toLowerCase();
+            if (categoriesText.includes(searchTerm)) {
+                talk.style.display = '';
+                visibleTalks++;
+            } else {
+                talk.style.display = 'none';
+            }
+        });
+
+        // Show 'no results' message if no talks are visible
+        if (visibleTalks === 0 && searchTerm !== '') {
+            noResults.style.display = 'block';
+        } else {
+            noResults.style.display = 'none';
+        }
+    });
+});
+
+    </script>
+</body>
+</html>
